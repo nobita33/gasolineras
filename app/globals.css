@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-gray-50 text-carbon-900 antialiased;
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-gray-200 rounded-xl2;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Leaflet requiere estos estilos para renderizar correctamente */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  z-index: 0;
+  font-family: inherit;
+}
+
+.price-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translate(-50%, -100%);
+}
+
+.price-marker .price-pill {
+  background: #106846;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(14, 16, 17, 0.3);
+  white-space: nowrap;
+  border: 2px solid white;
+}
+
+.price-marker.cheapest .price-pill {
+  background: #f99107;
+  color: #1a1d1f;
+}
+
+.price-marker .price-pin {
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: rotate(45deg);
+  margin-top: -5px;
+}
+
+/* Franja tipo "línea de carretera" usada como acento decorativo */
+.road-strip {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffb020 0px,
+    #ffb020 22px,
+    transparent 22px,
+    transparent 44px
+  );
+}
